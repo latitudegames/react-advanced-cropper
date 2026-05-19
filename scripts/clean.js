@@ -1,14 +1,14 @@
 const fs = require('fs');
 
-async function removeDirectory(directory) {
+function removeDirectory(directory) {
 	if (fs.existsSync(directory)) {
-		fs.rmdirSync(directory, { recursive: true, force: true });
+		fs.rmSync(directory, { recursive: true, force: true });
 	}
 }
 
-async function run() {
+function run() {
 	try {
-		await removeDirectory('./dist');
+		removeDirectory('./dist');
 	} catch (err) {
 		console.error(err);
 		process.exit(1);

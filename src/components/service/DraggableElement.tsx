@@ -20,7 +20,7 @@ export class DraggableElement extends Component<Props> {
 	started: boolean;
 	hovered: boolean;
 	anchor: Point;
-	container: RefObject<HTMLDivElement>;
+	container: RefObject<HTMLDivElement | null>;
 
 	static defaultProps = {
 		disabled: false,

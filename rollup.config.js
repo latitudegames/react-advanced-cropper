@@ -1,14 +1,14 @@
-import path from 'path';
 import commonjs from '@rollup/plugin-commonjs';
 import resolve from '@rollup/plugin-node-resolve';
 import typescript from '@rollup/plugin-typescript';
 import replace from '@rollup/plugin-replace';
 import url from '@rollup/plugin-url';
 import { visualizer } from 'rollup-plugin-visualizer';
-import postcss from 'rollup-plugin-postcss';
+import postcss from 'postcss';
 import autoprefixer from 'autoprefixer';
 import { terser } from 'rollup-plugin-terser';
 import scss from 'rollup-plugin-scss';
+import sass from 'sass';
 import pkg from './package.json';
 
 const bundles = [
@@ -48,11 +48,9 @@ export default bundles.map(({ format, bundle, file }) => ({
 	external: bundle ? excludedFromBundle : ['react'],
 	plugins: [
 		scss({
-			output: 'dist/style.css',
-		}),
-		postcss({
-			plugins: [autoprefixer],
-			extract: path.resolve('dist/style.css'),
+			fileName: 'style.css',
+			sass,
+			processor: () => postcss([autoprefixer]),
 		}),
 		url(),
 		resolve(),
@@ -71,6 +69,7 @@ export default bundles.map(({ format, bundle, file }) => ({
 		!bundle &&
 			replace({
 				'process.env.NODE_ENV': 'production',
+				preventAssignment: true,
 			}),
 	],
 }));

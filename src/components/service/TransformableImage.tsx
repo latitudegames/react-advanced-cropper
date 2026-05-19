@@ -46,7 +46,7 @@ export class TransformableImage extends Component<Props> {
 	touches: (SimpleTouch & { identifier?: number })[];
 	transforming: boolean;
 	anchor: Point;
-	container: RefObject<HTMLDivElement>;
+	container: RefObject<HTMLDivElement | null>;
 	debouncedProcessEnd: DebouncedFunction<TransformableImage['processEnd']>;
 
 	static defaultProps = {

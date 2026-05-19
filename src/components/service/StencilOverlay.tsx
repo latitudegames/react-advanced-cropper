@@ -1,8 +1,9 @@
-import React, { FC } from 'react';
+import React, { FC, ReactNode } from 'react';
 import classnames from 'classnames';
 
 interface Props {
 	className?: string;
+	children?: ReactNode;
 }
 
 export const StencilOverlay: FC<Props> = ({ className, children }) => {

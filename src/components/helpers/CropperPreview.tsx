@@ -8,6 +8,7 @@ import React, {
 	useRef,
 	useState,
 } from 'react';
+import type { ReactNode } from 'react';
 import cn from 'classnames';
 import {
 	CropperImage,
@@ -39,6 +40,7 @@ export interface CropperPreviewRef {
 }
 
 type PreviewWrapperComponent = ComponentType<{
+	children?: ReactNode;
 	cropper: any;
 	className?: string;
 	style?: CSSProperties;

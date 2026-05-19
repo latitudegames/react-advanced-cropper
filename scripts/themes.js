@@ -1,5 +1,5 @@
 const fs = require('fs');
-const sass = require('node-sass');
+const sass = require('sass');
 const autoprefixer = require('autoprefixer');
 const postcss = require('postcss');
 
@@ -10,7 +10,7 @@ if (!fs.existsSync('./dist/themes/')) {
 const themes = ['compact', 'classic', 'bubble', 'corners', 'default'];
 
 themes.forEach((theme) => {
-	const result = sass.renderSync({ file: `./node_modules/advanced-cropper/themes/${theme}.scss` });
+	const result = sass.compile(`./node_modules/advanced-cropper/themes/${theme}.scss`);
 	const css = result.css;
 
 	postcss([autoprefixer])
