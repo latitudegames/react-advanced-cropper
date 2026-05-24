@@ -32,6 +32,7 @@ export declare class DraggableElement extends Component<Props> {
     onMouseLeave: () => void;
     onTouchStart: (e: TouchEvent) => void;
     onTouchEnd: () => void;
+    onTouchCancel: () => void;
     onTouchMove: (e: TouchEvent) => void;
     onMouseDown: (e: MouseEvent) => void;
     onMouseMove: (e: MouseEvent) => void;

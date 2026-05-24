@@ -81,6 +81,7 @@ export class DraggableElement extends Component<Props> {
 
 	processEnd = () => {
 		const { onMoveEnd, onLeave } = this.props;
+		this.started = false;
 		if (!this.props.disabled && this.touches.length) {
 			onMoveEnd?.();
 		}
@@ -142,11 +143,19 @@ export class DraggableElement extends Component<Props> {
 	};
 
 	onTouchEnd = () => {
-		this.started = false;
+		this.processEnd();
+	};
+
+	onTouchCancel = () => {
 		this.processEnd();
 	};
 
 	onTouchMove = (e: TouchEvent) => {
+		if (!e.touches.length) {
+			this.processEnd();
+			return;
+		}
+
 		if (this.touches.length >= 1) {
 			if (this.started) {
 				this.processMove(e, Array.from(e.touches));
@@ -205,6 +214,7 @@ export class DraggableElement extends Component<Props> {
 		window.removeEventListener('mousemove', this.onMouseMove);
 		window.removeEventListener('touchmove', this.onTouchMove);
 		window.removeEventListener('touchend', this.onTouchEnd);
+		window.removeEventListener('touchcancel', this.onTouchCancel);
 		const container = this.container.current;
 		if (container) {
 			container.removeEventListener('touchstart', this.onTouchStart);
@@ -217,6 +227,7 @@ export class DraggableElement extends Component<Props> {
 		window.addEventListener('mousemove', this.onMouseMove, { passive: false });
 		window.addEventListener('touchmove', this.onTouchMove, { passive: false });
 		window.addEventListener('touchend', this.onTouchEnd, { passive: false });
+		window.addEventListener('touchcancel', this.onTouchCancel, { passive: false });
 
 		const container = this.container.current;
 		if (container) {

@@ -574,6 +574,7 @@ var DraggableElement = /** @class */ (function (_super) {
         };
         _this.processEnd = function () {
             var _a = _this.props, onMoveEnd = _a.onMoveEnd, onLeave = _a.onLeave;
+            _this.started = false;
             if (!_this.props.disabled && _this.touches.length) {
                 onMoveEnd === null || onMoveEnd === void 0 ? void 0 : onMoveEnd();
             }
@@ -627,10 +628,16 @@ var DraggableElement = /** @class */ (function (_super) {
             }
         };
         _this.onTouchEnd = function () {
-            _this.started = false;
+            _this.processEnd();
+        };
+        _this.onTouchCancel = function () {
             _this.processEnd();
         };
         _this.onTouchMove = function (e) {
+            if (!e.touches.length) {
+                _this.processEnd();
+                return;
+            }
             if (_this.touches.length >= 1) {
                 if (_this.started) {
                     _this.processMove(e, Array.from(e.touches));
@@ -691,6 +698,7 @@ var DraggableElement = /** @class */ (function (_super) {
         window.removeEventListener('mousemove', this.onMouseMove);
         window.removeEventListener('touchmove', this.onTouchMove);
         window.removeEventListener('touchend', this.onTouchEnd);
+        window.removeEventListener('touchcancel', this.onTouchCancel);
         var container = this.container.current;
         if (container) {
             container.removeEventListener('touchstart', this.onTouchStart);
@@ -702,6 +710,7 @@ var DraggableElement = /** @class */ (function (_super) {
         window.addEventListener('mousemove', this.onMouseMove, { passive: false });
         window.addEventListener('touchmove', this.onTouchMove, { passive: false });
         window.addEventListener('touchend', this.onTouchEnd, { passive: false });
+        window.addEventListener('touchcancel', this.onTouchCancel, { passive: false });
         var container = this.container.current;
         if (container) {
             // Add event listeners here due to https://github.com/facebook/react/issues/9809#issuecomment-414072263
